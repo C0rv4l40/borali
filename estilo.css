@@ -98,3 +98,4 @@ body:has(#b-p:not([hidden])) #note{bottom:calc(172px + env(safe-area-inset-botto
 .pas{display:grid;grid-template-columns:50px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}.rot h3+.pas{border:0}.pas .hr{font-variant-numeric:tabular-nums;color:var(--pri);padding-top:2px}.pas b,.pas small{display:block;line-height:1.35}.pas .s{margin-top:6px}.pas .acts{margin-top:8px}.pas .acts>*{min-height:44px;font-size:14.5px;padding:6px 14px}.pl{display:flex;gap:12px;align-items:center}.pl>div:last-child{flex:1}
 #a-f button{min-height:50px;border-radius:25px}#c-ir p{margin-top:12px}#b-t .p{margin-top:6px}
 #i-p .foto svg.ce{height:100%;border-radius:0;margin:0}
+.box>h3+.ln{border-top:0}

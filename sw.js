@@ -1,5 +1,5 @@
 // Guarda a tela para abrir sem internet. Rede primeiro, para versões novas chegarem logo.
-const N = 'borali-3', A = ['./', 'index.html', 'base.js', 'extra.js', 'rico.js', 'sementes.js', 'municipios.js', 'estilo.css', 'figtree.woff2', 'config.js', 'geo.js', 'inicio.js', 'manifest.json', 'icone-180.png', 'icone-192.png'];
+const N = 'borali-4', A = ['./', 'index.html', 'base.js', 'extra.js', 'rico.js', 'sementes.js', 'municipios.js', 'estilo.css', 'figtree.woff2', 'config.js', 'geo.js', 'inicio.js', 'manifest.json', 'icone-180.png', 'icone-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(N).then(c => c.addAll(A.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== N && /^(roles|borali)-/.test(x)).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => { const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || /versao\.json|\.apk$/.test(u.pathname)) return; const rede = fetch(e.request.mode === 'navigate' ? new Request(u.href.split('#')[0], { cache: 'no-cache' }) : new Request(e.request, { cache: 'no-cache' })).then(r => { if (r.ok) { const c = r.clone(); caches.open(N).then(k => k.put(e.request, c)) } return r });
